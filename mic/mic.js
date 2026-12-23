@@ -271,7 +271,9 @@
     });
     channel.addEventListener("message", (event) => {
       const { bye } = JSON.parse(event.data);
-      if (bye) end(connection, "off", bye === "taken" ? "Another phone is the mic now. Tap to take over." : "The party has ended.");
+      if (!bye) return;
+      end(connection, "off", bye === "taken" ? "Another phone is the mic now. Tap to take over." : bye === "done" ? "Your song is done. Go back to your party page." : "The party has ended.");
+      if (bye === "done") window.close();
     });
     channel.addEventListener("close", () => lost("Lost the PC. Tap to connect again."));
     pc.addEventListener("connectionstatechange", () => {
