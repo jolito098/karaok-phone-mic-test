@@ -1,0 +1,40 @@
+:root { color-scheme: dark; background: #120c16; color: #fbf3f7; font: 16px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body, h1, p { margin: 0; }
+[hidden] { display: none !important; }
+body { height: 100vh; height: 100dvh; overflow: hidden; }
+#screens { display: flex; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: none; outline: none; }
+#screens::-webkit-scrollbar { display: none; }
+/* The dark screen is for singing, so it waits until the mic is on. */
+body[data-state=off] #screens { overflow: hidden; }
+.screen { position: relative; flex: none; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always;
+  padding: calc(18px + env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
+.stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 12px; text-align: center;
+  background: radial-gradient(ellipse at 50% 112%, #5b2350 0, transparent 62%), radial-gradient(ellipse at 50% -20%, #43204d 0, transparent 58%), #120c16; }
+h1 { color: #ffd9e6; font-size: 26px; font-weight: 800; line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
+#status { min-height: 1.4em; margin-top: 6px; color: #dcc3d1; text-wrap: balance; }
+.mic { width: auto; max-width: 100%; height: 100%; min-height: 0; overflow: visible; opacity: .55; transition: opacity 300ms ease; }
+.glow { fill: #ff5fa8; opacity: 0; filter: blur(22px); transform-box: fill-box; transform-origin: center; transition: opacity 180ms ease, transform 180ms ease; }
+body[data-state=on] .mic { opacity: 1; }
+body[data-state=on] .glow { opacity: .3; }
+body[data-state=on][data-singing=true] .glow { opacity: .95; transform: scale(1.22); }
+footer { display: grid; justify-items: center; gap: 10px; width: 100%; }
+button { min-height: 56px; width: min(100%, 340px); padding: 8px 20px; border: 1px solid #ffd2e2; border-radius: 12px; background: #ffd2e2; color: #31121f;
+  font: inherit; font-size: 18px; font-weight: 750; touch-action: manipulation; }
+button:disabled { opacity: .5; }
+button:focus-visible { outline: 2px solid #ffc8dc; outline-offset: 3px; }
+#stop { min-height: 48px; border-color: #ffffff26; background: #ffffff14; color: #fbf3f7; font-size: 16px; }
+#hint { max-width: 40ch; color: #b9a3b0; font-size: 14px; text-wrap: balance; }
+.dark { display: grid; place-content: center; background: #000; }
+.dot { width: 16px; height: 16px; border-radius: 50%; background: #ff5fa8; animation: beat 2.4s ease-in-out infinite; }
+body[data-singing=true] .dot { box-shadow: 0 0 26px 8px #ff5fa899; }
+@keyframes beat { 50% { transform: scale(1.5); opacity: .45; } }
+@media (orientation: landscape) and (max-height: 520px) {
+  .stage { grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr); align-content: center; column-gap: 24px; }
+  .mic { grid-area: 1 / 1 / 3 / 2; height: calc(100dvh - 40px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+  .glow, .mic { transition: none; }
+  body[data-state=on][data-singing=true] .glow { transform: none; }
+}

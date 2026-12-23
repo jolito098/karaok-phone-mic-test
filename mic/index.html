@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120c16">
+<title>karaOK! phone mic</title>
+<link rel="stylesheet" href="mic.css">
+</head>
+<body data-state="off">
+<main id="screens" tabindex="-1">
+  <section class="screen stage" aria-label="Mic">
+    <header>
+      <h1 id="title">Your phone, the score mic</h1>
+      <p id="status" role="status">Looking for your party…</p>
+    </header>
+    <svg class="mic" viewBox="0 0 200 440" aria-hidden="true">
+      <defs>
+        <pattern id="holes" width="11" height="11" patternUnits="userSpaceOnUse">
+          <rect width="11" height="11" fill="#fff"/><circle cx="3" cy="3" r="1.9" fill="#17101a"/><circle cx="8.5" cy="8.5" r="1.9" fill="#17101a"/>
+        </pattern>
+        <clipPath id="ball"><circle cx="100" cy="352" r="68"/></clipPath>
+      </defs>
+      <circle class="glow" cx="100" cy="352" r="82"/>
+      <g stroke="#0b070e" stroke-width="8" stroke-linejoin="round">
+        <rect x="86" y="8" width="28" height="34" rx="8" fill="#e83e9c"/>
+        <path d="M76 38h48q8 0 9 8l16 222H51L67 46q1-8 9-8z" fill="#e83e9c"/>
+        <rect x="88" y="190" width="24" height="46" rx="12" fill="#574b58"/>
+        <circle cx="100" cy="352" r="68" fill="url(#holes)"/>
+        <g clip-path="url(#ball)"><rect x="20" y="338" width="160" height="24" fill="#e83e9c" stroke-width="6"/></g>
+        <circle cx="100" cy="352" r="68" fill="none"/>
+        <path d="M44 262h112q9 0 9 9v18q0 12-12 12H47q-12 0-12-12v-18q0-9 9-9z" fill="#e83e9c"/>
+      </g>
+      <path d="M84 62l-9 186" stroke="#ff8fc6" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </svg>
+    <footer>
+      <button id="start" type="button" disabled>Turn on the mic</button>
+      <button id="stop" type="button" hidden>Stop</button>
+      <p id="hint">Your phone only sends the note it hears, straight to the PC. No sound is saved or sent.</p>
+    </footer>
+  </section>
+  <section class="screen dark" aria-label="Dark screen">
+    <i class="dot"></i>
+  </section>
+</main>
+<script src="mic.js"></script>
+</body>
+</html>
