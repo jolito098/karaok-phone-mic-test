@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>karaOK! phone mic test</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    padding: 24px; background: #0d0716; color: #f6f0ff; font: 18px/1.45 system-ui, sans-serif; text-align: center; }
+  h1 { margin: 0; font-size: 22px; }
+  p { margin: 0; max-width: 34ch; }
+  #note { font-size: 112px; line-height: 1; font-weight: 700; color: #ff5fa8; min-height: 112px; font-variant-numeric: tabular-nums; }
+  #delay { color: #cbbbe0; min-height: 1.45em; }
+  button { border: 0; border-radius: 999px; padding: 18px 34px; background: #ff5fa8; color: #1a0712; font: inherit; font-size: 20px; font-weight: 700; }
+  button:disabled { opacity: .5; }
+  small { color: #a899be; max-width: 38ch; }
+</style>
+</head>
+<body>
+<h1>karaOK! phone mic test</h1>
+<div id="note" aria-live="off"></div>
+<p id="status" role="status">Looking for the party page...</p>
+<p id="delay"></p>
+<button id="start" type="button" disabled>Start the mic</button>
+<small>Your phone works out the note by itself. Only the note is sent, and only to the PC on your Wi-Fi. No sound is saved or sent.</small>
+<script src="mic.js"></script>
+</body>
+</html>
